@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Load a logger file</h1>
+<section class="card"><form method="post" action="/import" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}<div class="form-grid">{{choose .D.F "kit" "Kit" .D.Kits "required"}}{{input .D.F "file" "CSV file" "file" "accept=.csv,.txt"}}</div>{{textarea .D.F "text" "Or paste the table" "spellcheck=false"}}<button type="submit">Load</button></form></section>
+<section class="card"><h2>Format</h2><p>For data loggers without a network. The first line has the column names: <code>time</code> and the name of each sensor.</p><pre>time;amps;strokes
+2026-03-01 06:00:00;2,31;100
+2026-03-01 06:00:10;8,75;101</pre><p class="hint">Comma, semicolon or tab. With semicolon or tab, a decimal comma is fine. Times without a zone are local. The times must go up and be later than the last reading of the kit, older lines are skipped. Set the interval of the kit to the interval of the logger.</p><p>Messages in the JSON format of the API work, too, one after the other, such as those that a kit wrote to its memory card. Each reading needs <code>at</code>.</p></section>
+{{end}}

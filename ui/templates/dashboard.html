@@ -1,0 +1,21 @@
+{{define "content"}}
+<h1>Dashboard</h1>
+{{if not .D.Machines}}<section class="card"><h2>Start here</h2><ol><li>Add a <a href="/machines">machine</a> with its planned hours.</li><li>Add a <a href="/kits">sensor kit</a>, its sensors, and put it on the machine.</li><li>Let the kit send readings with an API token of an operator. The README has examples.</li><li>Teach the kit: off, on, working.</li></ol></section>{{end}}
+<div id="live" data-refresh="10">
+<div class="stats">
+<div class="stat"><strong>{{.D.Working}} of {{len .D.Machines}}</strong><span>machines work now</span></div>
+<div class="stat"><strong>{{pct .D.Today.Utilisation}}</strong><span>of the planned time used today</span></div>
+<div class="stat{{if .D.Open}} warn{{end}}"><strong>{{.D.Open}}</strong><span><a href="/stops?open=on">stops without a reason</a>, last 7 days</span></div>
+<div class="stat"><strong>{{dur .D.Today.Working}}</strong><span>working time today, all machines</span></div>
+<div class="stat"><strong>{{num .D.Today.All.KWh}} kWh</strong><span>today, estimated from the current</span></div>
+</div>
+{{template "alarms" .D.Alarms}}
+{{if .D.Machines}}{{template "legend"}}{{end}}
+<div class="board">{{range .D.Machines}}<section class="card s-{{.Now}}"><div class="page-head"><h2><a href="/machines/{{.ID}}">{{.Code}}</a></h2>{{badge .NowKind .NowText}}</div>
+<p class="sub">{{.Name}}{{if .Area}}, {{.Area}}{{end}}</p>
+<p>{{if .Since.IsZero}}{{if .Kit.ID}}Waiting for the first reading{{else}}<a href="/kits">Put a kit on it</a>{{end}}{{else}}{{if eq .Now "none"}}Last seen {{datetime .Since}}{{else}}since {{datetime .Since}}{{end}}{{end}}{{if .Reason}}: <strong>{{.Reason}}</strong>{{end}}</p>
+{{template "strip" .Bars}}{{template "scale"}}
+<dl class="facts"><dt>Used today</dt><dd>{{pct .Today.Utilisation}}</dd><dt>Worked</dt><dd>{{dur .Today.Working}}</dd>{{if .Today.All.Parts}}<dt>Parts</dt><dd>{{num .Today.All.Parts}}</dd>{{end}}</dl></section>{{end}}</div>
+</div>
+<p class="hint">Used = working time ÷ planned time with data. Times without data do not count as stops.</p>
+{{end}}

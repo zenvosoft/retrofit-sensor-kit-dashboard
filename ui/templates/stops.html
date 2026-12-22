@@ -1,0 +1,8 @@
+{{define "content"}}{{$p := .D}}
+<div class="page-head"><h1>Stops</h1><a class="button ghost" href="{{.D.Export}}">Export CSV</a></div>
+<form class="filters" method="get" action="/stops">{{formerror .D.F}}{{choose .D.F "machine" "Machine" .D.Machines}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}{{checkbox .D.F "open" "Only without a reason"}}<button type="submit">Show</button></form>
+{{range .D.Rows}}<section class="card stop s-{{.State.State}}"><div class="page-head"><h2><a href="/machines/{{.Machine.ID}}">{{.Machine.Code}}</a> {{dur .Planned}} {{badge .Kind .Text}}{{if .Open}} {{badge "info" "still stopped"}}{{end}}</h2><span class="hint">{{datetime .Start}} to {{clock .End}}</span></div>
+{{if .Reason}}<p><strong>{{.Reason}}</strong>{{if .Note}}: {{.Note}}{{end}} <span class="hint">{{.By}}</span></p>{{end}}
+{{if can $ "operator"}}{{if .Reason}}<details><summary>Change the reason</summary>{{end}}<form class="reasons" method="post" action="/stops/{{.ID}}/reason">{{csrf $}}<div class="buttons">{{range $p.Reasons}}<button class="ghost" type="submit" name="reason" value="{{.}}">{{.}}</button>{{end}}</div><input name="note" type="text" maxlength="200" placeholder="Note, not required" aria-label="Note"></form>{{if .Reason}}</details>{{end}}{{end}}</section>{{else}}<p class="empty">No stops here.</p>{{end}}{{pager .D.Pager}}
+<p class="hint">{{.D.Total}} stops of {{.D.Least}} minutes or more in the planned time of the machines. The length is the part in the planned time.</p>
+{{end}}

@@ -1,0 +1,4 @@
+{{define "content"}}
+<h1>Settings</h1>
+<section class="card"><form method="post" action="/settings">{{csrf $}}{{formerror .D}}<div class="form-grid">{{input .D "stop_min" "Shortest stop that needs a reason, minutes" "number" "required" "min=1" "max=240"}}{{input .D "raw_days" "Days to keep readings" "number" "required" "min=1" "max=90"}}{{input .D "state_days" "Days to keep states and reasons" "number" "required" "min=7" "max=730"}}{{input .D "battery_days" "Warn this many days before a battery is empty" "number" "required" "min=0" "max=365"}}</div>{{textarea .D "reasons" "Reasons for stops, one per line" "required" "maxlength=4000"}}<p class="hint">Six to ten reasons are enough. Operators do not read long lists. A changed limit applies to the readings that are still kept. Sums by half hour and running hours are kept for good.</p><button type="submit">Save</button></form></section>
+{{end}}

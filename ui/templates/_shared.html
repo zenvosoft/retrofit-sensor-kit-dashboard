@@ -1,0 +1,10 @@
+{{define "history"}}<section class="card"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}</section>{{end}}
+
+{{define "strip"}}<div class="strip" role="img" aria-label="States of the day">{{range .}}<span class="s-{{.State.State}}" style="left:{{printf "%.3f" .Left}}%;width:{{printf "%.3f" .Width}}%" title="{{clock .Start}} to {{clock .End}}: {{.Text}}{{if .Reason}}, {{.Reason}}{{end}}"></span>{{end}}</div>{{end}}
+
+{{define "scale"}}<div class="scale"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>{{end}}
+
+{{define "legend"}}<p class="legend"><span><b class="s-run"></b> working</span><span><b class="s-idle"></b> on, not working</span><span><b class="s-off"></b> off</span><span><b class="s-alarm"></b> fault</span><span><b></b> no data</span></p>{{end}}
+
+{{define "alarms"}}{{range .}}<p class="notice {{.Kind}}"><a href="{{.Link}}">{{.Code}}</a> {{.Text}}</p>{{end}}{{end}}
